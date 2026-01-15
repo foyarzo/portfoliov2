@@ -8,6 +8,8 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Divider from "@mui/material/Divider";
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+
 
 import imgProfile from "./assets/img/img_profile.png";
 import imgProfileLeft from "./assets/img/img_profile_left.png";
@@ -657,7 +659,6 @@ function Contact() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
-        {/* Columna izquierda */}
         <Box
           className="w-full md:w-[30%] flex justify-center items-center"
           sx={{
@@ -667,12 +668,12 @@ function Contact() {
         >
           <div className="text-center max-w-xs">
             <motion.div
-              initial={{ scale: 0.9, opacity: 0 }}
+              initial={{ scale: 0.96, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.6 }}
               className="relative mx-auto w-40 h-40 md:w-56 md:h-56"
             >
-              <div className="absolute -inset-3 rounded-full bg-green-400/20 blur-xl" />
+              <div className="absolute -inset-3 rounded-full bg-green-400/12 blur-xl" />
               <img
                 src={imgProfileFront}
                 alt="Matías Oyarzo"
@@ -680,35 +681,49 @@ function Contact() {
               />
             </motion.div>
 
-            <Typography
-              variant="h6"
-              className="mt-4 font-semibold text-gray-900"
-            >
-              ¿Hablamos?
+            <Typography variant="h6" className="mt-4 font-semibold text-gray-900">
+              Conversemos
             </Typography>
 
-            <Typography
-              variant="body2"
-              className="mt-2 text-gray-600 leading-snug"
-            >
-              Cuéntame brevemente tu idea o proyecto.  
-              Te responderé con una propuesta clara y sin vueltas.
+            <Typography variant="body2" className="mt-2 text-gray-600 leading-snug">
+              Cuéntame tu idea o lo que necesitas. Te respondo personalmente con
+              una propuesta clara y aterrizada.
             </Typography>
 
             <Divider className="my-4" />
 
-            <Typography
-              variant="caption"
-              className="text-gray-500 block"
-            >
-              ⏱ Respuesta habitual: 24–48 hrs  
+            <Typography variant="caption" className="text-gray-500 block">
+              Respuesta habitual: 24–48 hrs
               <br />
-              💬 Lenguaje claro, sin tecnicismos innecesarios
+              Comunicación directa, sin tecnicismos innecesarios
             </Typography>
+
+        <Button
+          href="https://wa.me/56912345678"
+          target="_blank"
+          startIcon={<WhatsAppIcon />}
+          variant="contained"
+          sx={{
+            mt: 4,
+            backgroundColor: "#25D366",
+            color: "#fff",
+            "&:hover": {
+              backgroundColor: "#20BA5A",
+            },
+            borderRadius: 2,
+            py: 1.1,
+            px: 3,
+            textTransform: "none",
+            fontWeight: 700,
+            boxShadow: "none",
+          }}
+        >
+          Escribir por WhatsApp
+        </Button>
+
           </div>
         </Box>
 
-        {/* Formulario */}
         <Box className="w-full md:w-[70%] flex justify-center">
           <AnimatePresence mode="wait">
             {!sent ? (
@@ -720,26 +735,15 @@ function Contact() {
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 16, opacity: 0 }}
               >
-                <Typography
-                  variant="h6"
-                  className="font-semibold text-gray-900"
-                >
+                <Typography variant="h6" className="font-semibold text-gray-900">
                   Envíame un mensaje
                 </Typography>
 
-                <Typography
-                  variant="body2"
-                  className="text-gray-600"
-                >
+                <Typography variant="body2" className="text-gray-600">
                   Completa el formulario y coordinamos.
                 </Typography>
 
-                <TextField
-                  label="Nombre"
-                  size="small"
-                  required
-                  fullWidth
-                />
+                <TextField label="Nombre" size="small" required fullWidth />
 
                 <TextField
                   label="Correo electrónico"
@@ -769,46 +773,32 @@ function Contact() {
                     borderRadius: 2,
                     py: 1.2,
                     boxShadow: "none",
+                    textTransform: "none",
+                    fontWeight: 700,
                   }}
                 >
-                  {loading ? "Enviando..." : "Enviar mensaje"}
+                  {loading ? "Enviando…" : "Enviar mensaje"}
                 </Button>
-
-                <Typography
-                  variant="caption"
-                  className="text-gray-500 text-center"
-                >
-                  No spam. No ventas agresivas. Solo conversación clara.
-                </Typography>
               </motion.form>
             ) : (
               <motion.div
                 key="success"
                 className="w-full max-w-lg rounded-2xl border border-green-400 bg-green-50 p-8 text-center"
-                initial={{ scale: 0.9, opacity: 0 }}
+                initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
               >
-                <div className="text-4xl mb-2">✅</div>
-
-                <Typography
-                  variant="h6"
-                  className="font-semibold text-gray-900"
-                >
+                <Typography variant="h6" className="font-semibold text-gray-900">
                   Mensaje enviado
                 </Typography>
 
-                <Typography
-                  variant="body2"
-                  className="text-gray-700 mt-2"
-                >
-                  Gracias por escribir.  
-                  Te responderé lo antes posible.
+                <Typography variant="body2" className="text-gray-700 mt-2">
+                  Gracias por escribir. Te responderé lo antes posible.
                 </Typography>
 
                 <Button
                   onClick={() => setSent(false)}
                   variant="outlined"
-                  sx={{ mt: 4, borderRadius: 2 }}
+                  sx={{ mt: 4, borderRadius: 2, textTransform: "none" }}
                 >
                   Enviar otro mensaje
                 </Button>
@@ -820,6 +810,7 @@ function Contact() {
     </section>
   );
 }
+
 
 function Footer() {
   return (
