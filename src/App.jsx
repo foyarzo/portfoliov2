@@ -5,9 +5,7 @@ import { motion, AnimatePresence, useAnimationFrame } from "framer-motion";
 
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import Chip from "@mui/material/Chip";
 import Button from "@mui/material/Button";
-import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
 import Divider from "@mui/material/Divider";
 
@@ -114,54 +112,54 @@ function Hero() {
       id="hero"
       className="
         relative bg-[#262626] text-white overflow-hidden
-        pt-16 sm:pt-24
-        min-h-[92vh]
-        lg:min-h-[110vh]
-        xl:min-h-[120vh]
+        pt-16 sm:pt-20 lg:pt-28
+        min-h-[92vh] lg:min-h-[110vh] xl:min-h-[120vh]
         flex items-center
       "
     >
       <HeroBackdrop />
 
-      <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
-        <div className="flex flex-col items-center text-center gap-6 sm:gap-8 md:grid md:grid-cols-12 md:gap-10 md:items-center md:text-left">
-          <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="md:col-span-5 flex justify-center md:justify-end w-full"
-          >
-            <HeroProfileCard />
-          </motion.div>
-
-          <div className="md:col-span-7 w-full">
+      <div className="relative w-full max-w-7xl xl:max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10">
+        {/* Layout más claro:
+            - Mobile: texto primero (CTA rápido), tarjeta después
+            - Desktop: 2 columnas (texto izquierda, tarjeta derecha) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* TEXTO */}
+          <div className="lg:col-span-7 order-1">
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.05 }}
+              transition={{ duration: 0.55 }}
               className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-2"
             >
               <span className="w-2 h-2 rounded-full bg-green-400" />
-              <span className="text-xs text-white/80">
+              <span className="text-xs sm:text-sm text-white/80">
                 Disponible para proyectos — 2026
               </span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="mt-4 text-3xl sm:text-5xl md:text-6xl font-extrabold leading-tight"
+              transition={{ duration: 0.7, delay: 0.05 }}
+              className="
+                mt-4 font-extrabold tracking-tight
+                leading-[1.02]
+                text-4xl sm:text-6xl lg:text-7xl xl:text-8xl
+              "
             >
               <span className="text-green-400 font-mono">&lt;/&gt;</span>{" "}
               Matías Oyarzo<span className="text-green-400">.</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.18 }}
-              className="mt-3 text-sm sm:text-base md:text-lg text-white/75 max-w-xl mx-auto md:mx-0"
+              transition={{ duration: 0.75, delay: 0.12 }}
+              className="
+                mt-4 text-sm sm:text-base lg:text-xl xl:text-2xl
+                text-white/75 max-w-2xl
+              "
             >
               Diseño y desarrollo interfaces sobrias, rápidas y claras. Enfocado
               en UX y resultados.
@@ -170,13 +168,17 @@ function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.26 }}
-              className="mt-4 flex flex-wrap justify-center md:justify-start gap-2"
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="mt-5 flex flex-wrap gap-2"
             >
               {chips.map((t) => (
                 <span
                   key={t}
-                  className="text-xs sm:text-sm px-3 py-1 rounded-full border border-white/10 bg-white/5 text-white/80"
+                  className="
+                    text-xs sm:text-sm lg:text-base
+                    px-3 lg:px-4 py-1.5
+                    rounded-full border border-white/10 bg-white/5 text-white/80
+                  "
                 >
                   {t}
                 </span>
@@ -186,8 +188,8 @@ function Hero() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.34 }}
-              className="mt-6 flex flex-col sm:flex-row gap-3 justify-center md:justify-start"
+              transition={{ duration: 0.7, delay: 0.28 }}
+              className="mt-7 flex flex-col sm:flex-row gap-3"
             >
               <Button
                 variant="contained"
@@ -197,11 +199,12 @@ function Hero() {
                   color: "#262626",
                   "&:hover": { backgroundColor: "#22c55e" },
                   borderRadius: 2,
-                  py: 1.2,
-                  px: 3,
+                  py: { xs: 1.2, lg: 1.4 },
+                  px: { xs: 3, lg: 4 },
                   boxShadow: "none",
                   textTransform: "none",
-                  fontWeight: 800,
+                  fontWeight: 900,
+                  fontSize: { xs: "0.95rem", lg: "1.05rem" },
                 }}
                 fullWidth
               >
@@ -219,10 +222,11 @@ function Hero() {
                     backgroundColor: "rgba(255,255,255,0.06)",
                   },
                   borderRadius: 2,
-                  py: 1.2,
-                  px: 3,
+                  py: { xs: 1.2, lg: 1.4 },
+                  px: { xs: 3, lg: 4 },
                   textTransform: "none",
-                  fontWeight: 800,
+                  fontWeight: 900,
+                  fontSize: { xs: "0.95rem", lg: "1.05rem" },
                 }}
                 fullWidth
               >
@@ -233,19 +237,29 @@ function Hero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.7, delay: 0.5 }}
-              className="mt-5 text-xs sm:text-sm text-white/55"
+              transition={{ duration: 0.7, delay: 0.42 }}
+              className="mt-6 text-xs sm:text-sm lg:text-base text-white/55"
             >
               Performance · UX · Código escalable
             </motion.div>
           </div>
+
+          {/* CARD */}
+          <motion.div
+            initial={{ opacity: 0, y: 10, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.08 }}
+            className="lg:col-span-5 order-2 flex justify-center lg:justify-end"
+          >
+            <HeroProfileCard />
+          </motion.div>
         </div>
       </div>
 
-      {/* Cubo sobrio: solo desktop */}
-      <div className="hidden lg:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 pointer-events-none">
-        <div className="absolute -inset-10 bg-green-400/10 blur-3xl rounded-full" />
-        <div className="relative opacity-55">
+      {/* Cubo como detalle (no tapa contenido): esquina inferior derecha */}
+      <div className="hidden lg:block absolute right-8 xl:right-14 bottom-10 pointer-events-none">
+        <div className="absolute -inset-12 bg-green-400/10 blur-3xl rounded-full" />
+        <div className="relative opacity-60">
           <AnimatedCube />
         </div>
       </div>
@@ -261,32 +275,54 @@ function HeroProfileCard() {
       initial={{ opacity: 0, scale: 0.98, y: 10 }}
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.05 }}
-      className="relative w-full max-w-xs sm:max-w-sm"
+      className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg"
     >
-      <div className="relative rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-6 overflow-hidden">
-        <div className="absolute -top-16 -right-16 w-40 h-40 bg-green-400/10 rounded-full blur-2xl" />
+      <div className="relative rounded-3xl border border-white/10 bg-white/5 p-5 sm:p-6 lg:p-7 overflow-hidden">
+        <div className="absolute -top-20 -right-20 w-72 h-72 bg-green-400/12 rounded-full blur-3xl" />
+        <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-white/6 rounded-full blur-3xl" />
 
-        <div className="flex items-center gap-4">
-          <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border border-white/10">
-            <img
-              src={imgProfile}
-              alt="Matías Oyarzo"
-              className="w-full h-full object-cover"
-            />
-          </div>
+        <div className="flex items-center gap-2 lg:gap-6">
+          <motion.div
+            whileHover={{ scale: 1.03, rotate: 0.6 }}
+            transition={{ type: "spring", stiffness: 260, damping: 18 }}
+            className="relative shrink-0"
+          >
+            <div className="absolute -inset-3 rounded-3xl bg-green-400/20 blur-xl" />
+
+            <div className="relative rounded-3xl p-[2px] bg-gradient-to-br from-green-400/70 via-white/10 to-white/0 shadow-2xl">
+              <div className="rounded-3xl bg-[#262626]/40 p-1">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 lg:w-32 lg:h-32 rounded-2xl overflow-hidden ring-2 ring-white/20">
+                  <img
+                    src={imgProfile}
+                    alt="Matías Oyarzo"
+                    className="w-full h-full object-cover contrast-110 saturate-110"
+                  />
+                </div>
+              </div>
+            </div>
+          </motion.div>
 
           <div className="text-left">
-            <div className="text-xs sm:text-sm text-white/60">
+            <div className="text-xs sm:text-sm lg:text-base text-white/60">
               FullStack Developer
             </div>
-            <div className="text-base sm:text-lg font-bold text-white/90">
+            <div className="text-base sm:text-lg lg:text-2xl font-bold text-white/95">
               Matías Oyarzo
             </div>
-            <div className="text-xs text-white/55 mt-1">Temuco · Chile</div>
+            <div className="text-xs sm:text-sm text-white/55 mt-1">
+              Temuco · Chile
+            </div>
+
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-green-400" />
+              <span className="text-[11px] sm:text-xs text-white/70">
+                UI sobria · performance
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2">
+        <div className="mt-5 lg:mt-7 grid grid-cols-3 gap-2 lg:gap-3">
           {[
             { k: "Web", v: "UI" },
             { k: "UX", v: "Claro" },
@@ -294,10 +330,10 @@ function HeroProfileCard() {
           ].map((x) => (
             <div
               key={x.k}
-              className="rounded-2xl border border-white/10 bg-black/10 p-3"
+              className="rounded-2xl border border-white/10 bg-black/10 p-3 lg:p-4"
             >
-              <div className="text-[10px] text-white/55">{x.k}</div>
-              <div className="text-xs font-semibold text-white/85 mt-1">
+              <div className="text-[10px] lg:text-xs text-white/55">{x.k}</div>
+              <div className="text-xs lg:text-sm font-semibold text-white/85 mt-1">
                 {x.v}
               </div>
             </div>
@@ -364,7 +400,7 @@ function AnimatedCube() {
   });
 
   return (
-    <div className="relative perspective w-[120px] h-[120px] xl:w-[220px] xl:h-[220px]">
+    <div className="relative perspective w-[140px] h-[140px] xl:w-[240px] xl:h-[240px]">
       <div className="cube" ref={ref}>
         <div className="side front" />
         <div className="side left" />
@@ -388,6 +424,8 @@ function AnimatedCube() {
     </div>
   );
 }
+
+
 
 function Services() {
   const [active, setActive] = useState("web");
