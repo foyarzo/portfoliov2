@@ -8,12 +8,19 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Divider from "@mui/material/Divider";
-import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import MenuItem from "@mui/material/MenuItem";
+import RadioGroup from "@mui/material/RadioGroup";
+import FormControlLabel from "@mui/material/FormControlLabel";
+import Radio from "@mui/material/Radio";
+import Checkbox from "@mui/material/Checkbox";
 
+import WhatsAppIcon from "@mui/icons-material/WhatsApp";
+import LinkedInIcon from "@mui/icons-material/LinkedIn";
 
 import imgProfile from "./assets/img/img_profile.png";
 import imgProfileLeft from "./assets/img/img_profile_left.png";
 import imgProfileFront from "./assets/img/img_profile_front.png";
+
 
 const HEADER_OFFSET = 80;
 
@@ -630,7 +637,6 @@ function Services() {
   );
 }
 
-
 function Contact() {
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -639,9 +645,26 @@ function Contact() {
     e.preventDefault();
     setLoading(true);
 
+    const fd = new FormData(e.currentTarget);
+    const data = Object.fromEntries(fd.entries());
+
+    if (data.website) {
+      setLoading(false);
+      return;
+    }
+
+    const pref = (data.contactPreference || "").toString();
+    const phone = (data.phone || "").toString().trim();
+    if ((pref === "whatsapp" || pref === "llamada") && !phone) {
+      setLoading(false);
+      alert("Por favor, agrega tu teléfono si eliges WhatsApp o Llamada.");
+      return;
+    }
+
     setTimeout(() => {
       setLoading(false);
       setSent(true);
+      e.currentTarget.reset();
     }, 1200);
   };
 
@@ -659,12 +682,10 @@ function Contact() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.8 }}
       >
+        {/* Columna izquierda */}
         <Box
           className="w-full md:w-[30%] flex justify-center items-center"
-          sx={{
-            position: { md: "sticky" },
-            top: { md: "88px" },
-          }}
+          sx={{ position: { md: "sticky" }, top: { md: "88px" } }}
         >
           <div className="text-center max-w-xs">
             <motion.div
@@ -698,94 +719,306 @@ function Contact() {
               Comunicación directa, sin tecnicismos innecesarios
             </Typography>
 
-        <Button
-          href="https://wa.me/56912345678"
-          target="_blank"
-          startIcon={<WhatsAppIcon />}
-          variant="contained"
-          sx={{
-            mt: 4,
-            backgroundColor: "#25D366",
-            color: "#fff",
-            "&:hover": {
-              backgroundColor: "#20BA5A",
-            },
-            borderRadius: 2,
-            py: 1.1,
-            px: 3,
-            textTransform: "none",
-            fontWeight: 700,
-            boxShadow: "none",
-          }}
-        >
-          Escribir por WhatsApp
-        </Button>
+            <div className="mt-4 flex flex-col gap-2">
+              <Button
+                href="https://wa.me/56912345678"
+                target="_blank"
+                startIcon={<WhatsAppIcon />}
+                variant="contained"
+                sx={{
+                  backgroundColor: "#25D366",
+                  color: "#fff",
+                  "&:hover": { backgroundColor: "#20BA5A" },
+                  borderRadius: 2,
+                  py: 1.1,
+                  px: 3,
+                  textTransform: "none",
+                  fontWeight: 700,
+                  boxShadow: "none",
+                }}
+              >
+                Escribir por WhatsApp
+              </Button>
 
+              <Button
+                href="https://www.linkedin.com/in/tu-perfil"
+                target="_blank"
+                startIcon={<LinkedInIcon />}
+                variant="outlined"
+                sx={{
+                  borderRadius: 2,
+                  py: 1.05,
+                  px: 3,
+                  textTransform: "none",
+                  fontWeight: 700,
+                }}
+              >
+                Conectar en LinkedIn
+              </Button>
+            </div>
           </div>
         </Box>
 
+        {/* Columna derecha */}
         <Box className="w-full md:w-[70%] flex justify-center">
           <AnimatePresence mode="wait">
             {!sent ? (
               <motion.form
                 key="form"
                 onSubmit={handleSubmit}
-                className="w-full max-w-lg bg-white rounded-2xl border border-black/10 p-6 sm:p-8 shadow-sm flex flex-col gap-4"
+                className="w-full max-w-5xl bg-white rounded-2xl border border-black/10 p-6 sm:p-8 shadow-sm"
                 initial={{ y: 16, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 exit={{ y: 16, opacity: 0 }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
               >
-                <Typography variant="h6" className="font-semibold text-gray-900">
-                  Envíame un mensaje
-                </Typography>
+                {/* Header */}
+                <div className="flex flex-col gap-1 mb-5">
+                  <Typography variant="h6" className="font-semibold text-gray-900">
+                    Envíame un mensaje
+                  </Typography>
+                  <Typography variant="body2" className="text-gray-600">
+                    Formato horizontal: rápido de completar y súper claro.
+                  </Typography>
+                </div>
 
-                <Typography variant="body2" className="text-gray-600">
-                  Completa el formulario y coordinamos.
-                </Typography>
+                {/* FORM HORIZONTAL */}
+                <div className="flex flex-wrap gap-4 items-start">
+                  {/* Fila 1 */}
+                  <div className="w-full md:w-[calc(25%-12px)]">
+                    <TextField
+                      label="Nombre"
+                      name="firstName"
+                      autoComplete="given-name"
+                      size="small"
+                      required
+                      fullWidth
+                    />
+                  </div>
 
-                <TextField label="Nombre" size="small" required fullWidth />
+                  <div className="w-full md:w-[calc(25%-12px)]">
+                    <TextField
+                      label="Apellido"
+                      name="lastName"
+                      autoComplete="family-name"
+                      size="small"
+                      required
+                      fullWidth
+                    />
+                  </div>
 
-                <TextField
-                  label="Correo electrónico"
-                  type="email"
-                  size="small"
-                  required
-                  fullWidth
-                />
+                  <div className="w-full md:w-[calc(25%-12px)]">
+                    <TextField
+                      label="Correo"
+                      name="email"
+                      autoComplete="email"
+                      type="email"
+                      size="small"
+                      required
+                      fullWidth
+                    />
+                  </div>
 
-                <TextField
-                  label="Mensaje"
-                  multiline
-                  rows={4}
-                  size="small"
-                  required
-                  fullWidth
-                />
+                  <div className="w-full md:w-[calc(25%-12px)]">
+                    <TextField
+                      label="Teléfono"
+                      name="phone"
+                      autoComplete="tel"
+                      size="small"
+                      placeholder="+56 9 1234 5678"
+                      fullWidth
+                    />
+                  </div>
 
-                <Button
-                  type="submit"
-                  variant="contained"
-                  disabled={loading}
-                  sx={{
-                    backgroundColor: "#4ade80",
-                    color: "#262626",
-                    "&:hover": { backgroundColor: "#22c55e" },
-                    borderRadius: 2,
-                    py: 1.2,
-                    boxShadow: "none",
-                    textTransform: "none",
-                    fontWeight: 700,
-                  }}
-                >
-                  {loading ? "Enviando…" : "Enviar mensaje"}
-                </Button>
+                  {/* Fila 2 */}
+                  <div className="w-full md:w-[calc(20%-12px)]">
+                    <TextField
+                      label="Empresa"
+                      name="company"
+                      autoComplete="organization"
+                      size="small"
+                      fullWidth
+                    />
+                  </div>
+
+                  <div className="w-full md:w-[calc(20%-12px)]">
+                    <TextField
+                      label="Rol"
+                      name="role"
+                      size="small"
+                      placeholder="Dueño, TI, Marketing"
+                      fullWidth
+                    />
+                  </div>
+
+                  <div className="w-full md:w-[calc(20%-12px)]">
+                    <TextField
+                      select
+                      label="Servicio"
+                      name="service"
+                      size="small"
+                      required
+                      fullWidth
+                      defaultValue=""
+                    >
+                      <MenuItem value="">Selecciona</MenuItem>
+                      <MenuItem value="web">Web / Landing</MenuItem>
+                      <MenuItem value="ecommerce">E-commerce</MenuItem>
+                      <MenuItem value="software">Sistema a medida</MenuItem>
+                      <MenuItem value="uxui">UX/UI</MenuItem>
+                      <MenuItem value="integraciones">Integraciones</MenuItem>
+                      <MenuItem value="soporte">Soporte</MenuItem>
+                    </TextField>
+                  </div>
+
+                  <div className="w-full md:w-[calc(20%-12px)]">
+                    <TextField
+                      select
+                      label="Presupuesto"
+                      name="budget"
+                      size="small"
+                      fullWidth
+                      defaultValue=""
+                    >
+                      <MenuItem value="">No seguro</MenuItem>
+                      <MenuItem value="lt300">{"< $300.000"}</MenuItem>
+                      <MenuItem value="300-800">$300k – $800k</MenuItem>
+                      <MenuItem value="800-1500">$800k – $1.5M</MenuItem>
+                      <MenuItem value="1500-3000">$1.5M – $3M</MenuItem>
+                      <MenuItem value="gt3000">{"> $3M"}</MenuItem>
+                    </TextField>
+                  </div>
+
+                  <div className="w-full md:w-[calc(20%-12px)]">
+                    <TextField
+                      select
+                      label="Plazo"
+                      name="timeline"
+                      size="small"
+                      fullWidth
+                      defaultValue=""
+                    >
+                      <MenuItem value="">Flexible</MenuItem>
+                      <MenuItem value="asap">ASAP</MenuItem>
+                      <MenuItem value="1-2w">1–2 sem</MenuItem>
+                      <MenuItem value="3-4w">3–4 sem</MenuItem>
+                      <MenuItem value="1-2m">1–2 meses</MenuItem>
+                      <MenuItem value="gt2m">{"> 2 meses"}</MenuItem>
+                    </TextField>
+                  </div>
+
+                  {/* Fila 3: Preferencias (en horizontal también) */}
+                  <div className="w-full md:w-[calc(55%-12px)]">
+                    <TextField
+                      select
+                      label="¿Cómo me encontraste?"
+                      name="source"
+                      size="small"
+                      fullWidth
+                      defaultValue=""
+                    >
+                      <MenuItem value="">Selecciona</MenuItem>
+                      <MenuItem value="google">Google</MenuItem>
+                      <MenuItem value="instagram">Instagram</MenuItem>
+                      <MenuItem value="linkedin">LinkedIn</MenuItem>
+                      <MenuItem value="referido">Referido</MenuItem>
+                      <MenuItem value="otro">Otro</MenuItem>
+                    </TextField>
+                  </div>
+
+                  <div className="w-full md:w-[calc(45%-12px)]">
+                    <div className="rounded-xl border border-black/10 px-3 py-2">
+                      <Typography variant="caption" className="text-gray-700 block">
+                        Preferencia de contacto
+                      </Typography>
+
+                      <RadioGroup
+                        row
+                        name="contactPreference"
+                        defaultValue="email"
+                        className="mt-1"
+                      >
+                        <FormControlLabel value="email" control={<Radio />} label="Email" />
+                        <FormControlLabel value="whatsapp" control={<Radio />} label="WhatsApp" />
+                        <FormControlLabel value="llamada" control={<Radio />} label="Llamada" />
+                      </RadioGroup>
+                    </div>
+                  </div>
+
+                  {/* Mensaje (ocupa ancho completo para escribir cómodo) */}
+                  <div className="w-full">
+                    <TextField
+                      label="Mensaje"
+                      name="message"
+                      multiline
+                      rows={4}
+                      size="small"
+                      required
+                      fullWidth
+                      placeholder="Cuéntame qué necesitas y con qué objetivo (ej: captar clientes, automatizar, rediseño, etc.)"
+                    />
+                  </div>
+
+                  {/* Honeypot */}
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    className="hidden"
+                  />
+
+                  {/* Consent + Submit en una misma fila (horizontal) */}
+                  <div className="w-full flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                    <FormControlLabel
+                      control={<Checkbox required name="consent" />}
+                      label={
+                        <span className="text-sm text-gray-700">
+                          Acepto que me contacten y que mis datos sean usados solo para responder esta solicitud.
+                        </span>
+                      }
+                    />
+
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      disabled={loading}
+                      sx={{
+                        backgroundColor: "#4ade80",
+                        color: "#262626",
+                        "&:hover": { backgroundColor: "#22c55e" },
+                        borderRadius: 2,
+                        py: 1.2,
+                        px: 3,
+                        boxShadow: "none",
+                        textTransform: "none",
+                        fontWeight: 800,
+                        display: "flex",
+                        gap: 1,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {loading && (
+                        <span className="h-4 w-4 rounded-full border-2 border-black/30 border-t-black animate-spin" />
+                      )}
+                      {loading ? "Enviando…" : "Enviar solicitud"}
+                    </Button>
+                  </div>
+
+                  <div className="w-full">
+                    <Typography variant="caption" className="text-gray-500 block text-center">
+                      Respondo generalmente dentro de 24–48 horas hábiles.
+                    </Typography>
+                  </div>
+                </div>
               </motion.form>
             ) : (
               <motion.div
                 key="success"
-                className="w-full max-w-lg rounded-2xl border border-green-400 bg-green-50 p-8 text-center"
+                className="w-full max-w-2xl rounded-2xl border border-green-400 bg-green-50 p-8 text-center"
                 initial={{ scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
+                transition={{ duration: 0.3 }}
               >
                 <Typography variant="h6" className="font-semibold text-gray-900">
                   Mensaje enviado
@@ -798,7 +1031,7 @@ function Contact() {
                 <Button
                   onClick={() => setSent(false)}
                   variant="outlined"
-                  sx={{ mt: 4, borderRadius: 2, textTransform: "none" }}
+                  sx={{ mt: 4, borderRadius: 2, textTransform: "none", fontWeight: 700 }}
                 >
                   Enviar otro mensaje
                 </Button>
