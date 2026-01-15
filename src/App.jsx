@@ -110,22 +110,21 @@ function Hero() {
   const chips = useMemo(() => ["React", "Tailwind", "PHP", "UX/UI"], []);
 
   return (
-<section
-  id="hero"
-  className="
-    relative bg-[#262626] text-white overflow-hidden
-    pt-16 sm:pt-24
-    min-h-[92vh]
-    lg:min-h-[110vh]
-    xl:min-h-[120vh]
-    flex items-center
-  "
->
+    <section
+      id="hero"
+      className="
+        relative bg-[#262626] text-white overflow-hidden
+        pt-16 sm:pt-24
+        min-h-[92vh]
+        lg:min-h-[110vh]
+        xl:min-h-[120vh]
+        flex items-center
+      "
+    >
       <HeroBackdrop />
 
       <div className="relative w-full max-w-6xl mx-auto px-4 sm:px-6 md:px-8">
         <div className="flex flex-col items-center text-center gap-6 sm:gap-8 md:grid md:grid-cols-12 md:gap-10 md:items-center md:text-left">
-          {/* Mobile-first: foto + nombre arriba */}
           <motion.div
             initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -164,8 +163,8 @@ function Hero() {
               transition={{ duration: 0.75, delay: 0.18 }}
               className="mt-3 text-sm sm:text-base md:text-lg text-white/75 max-w-xl mx-auto md:mx-0"
             >
-              Diseño y desarrollo interfaces sobrias, rápidas y claras.
-              Enfocado en UX y resultados.
+              Diseño y desarrollo interfaces sobrias, rápidas y claras. Enfocado
+              en UX y resultados.
             </motion.p>
 
             <motion.div
@@ -240,6 +239,14 @@ function Hero() {
               Performance · UX · Código escalable
             </motion.div>
           </div>
+        </div>
+      </div>
+
+      {/* Cubo sobrio: solo desktop */}
+      <div className="hidden lg:block absolute right-10 xl:right-16 top-1/2 -translate-y-1/2 pointer-events-none">
+        <div className="absolute -inset-10 bg-green-400/10 blur-3xl rounded-full" />
+        <div className="relative opacity-55">
+          <AnimatedCube />
         </div>
       </div>
 
@@ -343,7 +350,6 @@ function ScrollHint() {
   );
 }
 
-
 function AnimatedCube() {
   const ref = useRef(null);
 
@@ -358,7 +364,7 @@ function AnimatedCube() {
   });
 
   return (
-    <div className="relative perspective w-[120px] h-[120px] md:w-[200px] md:h-[200px]">
+    <div className="relative perspective w-[120px] h-[120px] xl:w-[220px] xl:h-[220px]">
       <div className="cube" ref={ref}>
         <div className="side front" />
         <div className="side left" />
